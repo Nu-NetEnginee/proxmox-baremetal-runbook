@@ -1,8 +1,10 @@
 # 05. Konfigurasi Jaringan, Firewall, & Storage Backup
 
-## 1. Baseline Jaringan Host & Guest
+## 1. Baseline Jaringan Host & Segmentasi VLAN Per-Node
 - **Host Bridge:** `vmbr0` pada `nic0` (`bridge-stp off`, `bridge-fd 0`), antarmuka `nic1` berstatus `manual`.
-- **Segmentasi Guest:** Seluruh VM/CT menggunakan `vmbr0` dengan **VLAN Tag `110`** (`firewall=1`).
+- **Segmentasi Guest:** Setiap *hypervisor node* menggunakan **VLAN ID dan subnet `/22` terpisah** melalui `vmbr0` (`firewall=1`):
+  - `pve-node-01`: VLAN `110` (`10.10.40.0/22`)
+  - `pve-node-02`: VLAN `111` (`10.10.44.0/22`)
 
 ## 2. Kebijakan Proxmox Firewall (`cluster.fw`)
 - Mengaktifkan firewall di level *cluster* (`enable: 1`) tanpa aturan tambahan pada `host.fw`.
